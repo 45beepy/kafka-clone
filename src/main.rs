@@ -1,4 +1,5 @@
 #![allow(unused_imports)]
+use std::io::Write;
 use std::net::TcpListener;
 
 fn main() {
@@ -8,7 +9,8 @@ fn main() {
         match stream {
 
             Ok(_stream) => {
-
+                let mut _stream = _stream;
+                _stream.write_all(&[0, 0, 0, 5, 0, 0, 0, 7]).unwrap();
                 println!("accepted new connection");
 
             }
